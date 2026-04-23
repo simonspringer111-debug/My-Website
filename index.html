@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simon Springer | Supply Chain & Operations</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --forest:   #1a2e1a;
+      --pine:     #2d4a2d;
+      --moss:     #4a6741;
+      --sage:     #7a9e6e;
+      --mist:     #c8d8c0;
+      --charcoal: #1c1c1e;
+      --stone:    #3a3a3c;
+      --ash:      #8e8e93;
+      --snow:     #f5f5f0;
+      --gold:     #c9a84c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--charcoal);
+      color: var(--snow);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background-color: rgba(26, 46, 26, 0.97);
+      border-bottom: 1px solid var(--moss);
+      padding: 1rem 2rem;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--mist) !important;
+      letter-spacing: 0.05em;
+    }
+    .nav-link {
+      color: var(--ash) !important;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--sage) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--forest) 0%, var(--pine) 40%, var(--charcoal) 100%);
+      padding: 6rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a6741' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--snow);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .hero-title {
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-top: 0.75rem;
+    }
+    .hero-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+    .hero-tagline {
+      color: var(--mist);
+      font-size: 1.05rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--snow);
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background-color: var(--charcoal);
+      padding: 5rem 0;
+    }
+    .about-text {
+      color: var(--mist);
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+
+    /* ── RESUME SECTION ── */
+    #resume {
+      background-color: var(--forest);
+      padding: 5rem 0;
+    }
+
+    .resume-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(122, 158, 110, 0.2);
+      border-radius: 4px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.25rem;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .resume-card:hover {
+      border-color: var(--sage);
+      background: rgba(255,255,255,0.07);
+    }
+    .resume-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--snow);
+      margin-bottom: 0.15rem;
+    }
+    .resume-card-sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+    .resume-card p {
+      color: var(--mist);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .resume-col-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Skills pills */
+    .skill-pill {
+      display: inline-block;
+      background: rgba(74, 103, 65, 0.35);
+      border: 1px solid var(--moss);
+      color: var(--mist);
+      border-radius: 2px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      margin: 0.3rem 0.3rem 0.3rem 0;
+    }
+
+    /* Education */
+    .edu-block {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .edu-block h5 {
+      font-family: 'Playfair Display', serif;
+      color: var(--snow);
+      margin-bottom: 0.15rem;
+    }
+    .edu-block span {
+      font-size: 0.8rem;
+      color: var(--sage);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: var(--forest);
+      border-top: 1px solid var(--moss);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    footer p {
+      color: var(--ash);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    .social-link {
+      color: var(--ash);
+      font-size: 1.2rem;
+      margin: 0 0.6rem;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    .social-link:hover { color: var(--sage); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Simon Springer</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">Résumé</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Outdoors</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container position-relative">
+      <p class="hero-title">BYU · Global Supply Chain Management</p>
+      <h1 class="hero-name">Simon<br>Springer</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline">Operations-minded, people-focused. Bridging global supply chains with leadership forged in the field.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <p class="section-label">Who I Am</p>
+          <h2 class="section-title">About Me</h2>
+          <p class="about-text">
+            I'm a Global Supply Chain Management student at Brigham Young University with a passion for building efficient systems and meaningful connections. My experience spans customer-facing roles and team leadership, giving me a grounded perspective on how organizations serve people at every level.
+          </p>
+          <p class="about-text mt-3">
+            Outside the classroom, you'll find me in the mountains — hiking, camping, and chasing the next summit. That same drive for exploration and problem-solving shapes how I approach logistics and operations.
+          </p>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="row g-3 text-center">
+            <div class="col-4">
+              <div class="resume-card h-100 text-center">
+                <div style="font-size:2rem; color:var(--gold);">
+                  <i class="fas fa-globe-asia"></i>
+                </div>
+                <div style="color:var(--mist); font-size:0.85rem; margin-top:0.6rem;">Mandarin<br>Chinese</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="resume-card h-100 text-center">
+                <div style="font-size:2rem; color:var(--gold);">
+                  <i class="fas fa-boxes-stacked"></i>
+                </div>
+                <div style="color:var(--mist); font-size:0.85rem; margin-top:0.6rem;">Supply Chain<br>Focus</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="resume-card h-100 text-center">
+                <div style="font-size:2rem; color:var(--gold);">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div style="color:var(--mist); font-size:0.85rem; margin-top:0.6rem;">People-First<br>Leader</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="container">
+      <p class="section-label text-center">Curriculum Vitae</p>
+      <h2 class="section-title text-center">Résumé</h2>
+
+      <div class="row g-5">
+
+        <!-- LEFT: Experience + Education -->
+        <div class="col-lg-7 reveal">
+
+          <p class="resume-col-label">Work Experience</p>
+
+          <div class="resume-card">
+            <div class="resume-card-title">FSY Councilor</div>
+            <div class="resume-card-sub">For the Strength of Youth · Seasonal</div>
+            <p>Mentored and guided youth participants through a week-long spiritual and personal development program. Facilitated group discussions, resolved conflicts, and created a safe, inclusive environment that helped young people grow in confidence and faith.</p>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-card-title">Creamery Employee</div>
+            <div class="resume-card-sub">BYU Creamery · Provo, UT</div>
+            <p>Delivered exceptional customer service to students, faculty, and campus visitors. Maintained food safety standards, managed inventory, and contributed to a welcoming atmosphere that made every visit to BYU's iconic creamery a great experience.</p>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-card-title">Line Cook / Chef</div>
+            <div class="resume-card-sub">Costa Vida · Front of House & Kitchen</div>
+            <p>Prepared fresh chicken and steak dishes with consistency and speed in a high-volume kitchen. Upheld food quality and hygiene standards while contributing to a team environment focused on making every customer's meal memorable.</p>
+          </div>
+
+          <p class="resume-col-label mt-4">Education</p>
+
+          <div class="edu-block">
+            <h5>Brigham Young University</h5>
+            <span>B.S. Global Supply Chain Management · Expected 2026</span>
+            <p style="color:var(--mist); font-size:0.9rem; margin-top:0.5rem;">Coursework in logistics, operations management, international trade, and data analytics. Active member of the BYU supply chain community.</p>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Skills -->
+        <div class="col-lg-5 reveal">
+
+          <p class="resume-col-label">Skills & Competencies</p>
+
+          <div class="resume-card mb-3">
+            <div class="resume-card-title" style="font-size:1rem; margin-bottom:0.75rem;">Languages</div>
+            <span class="skill-pill"><i class="fas fa-language me-1"></i> Mandarin Chinese</span>
+            <span class="skill-pill"><i class="fas fa-language me-1"></i> English (Native)</span>
+          </div>
+
+          <div class="resume-card mb-3">
+            <div class="resume-card-title" style="font-size:1rem; margin-bottom:0.75rem;">Technical</div>
+            <span class="skill-pill"><i class="fas fa-code me-1"></i> HTML & CSS</span>
+            <span class="skill-pill"><i class="fas fa-code-branch me-1"></i> Web Development</span>
+            <span class="skill-pill"><i class="fas fa-table me-1"></i> Microsoft Excel</span>
+          </div>
+
+          <div class="resume-card mb-3">
+            <div class="resume-card-title" style="font-size:1rem; margin-bottom:0.75rem;">Professional</div>
+            <span class="skill-pill">Customer Service</span>
+            <span class="skill-pill">Team Leadership</span>
+            <span class="skill-pill">Communication</span>
+            <span class="skill-pill">Problem Solving</span>
+            <span class="skill-pill">Operations</span>
+          </div>
+
+          <div class="resume-card">
+            <div class="resume-card-title" style="font-size:1rem; margin-bottom:0.5rem;">A Little More</div>
+            <p style="font-size:0.9rem;">Passionate about the outdoors — hiking and camping inform my approach to resilience and adaptability in professional settings. Lifelong learner with experience across food service, youth mentorship, and logistics education.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="mb-3">
+        <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="mailto:#" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p>&copy; 2025 Simon Springer · BYU Global Supply Chain Management</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
